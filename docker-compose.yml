@@ -1,0 +1,40 @@
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: deliya
+      MYSQL_USER: deliya
+      MYSQL_PASSWORD: deliya_pw
+      MYSQL_ROOT_PASSWORD: root_pw
+    volumes:
+      - db_data:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:latest
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: deliya
+      WORDPRESS_DB_USER: deliya
+      WORDPRESS_DB_PASSWORD: deliya_pw
+      WORDPRESS_CONFIG_EXTRA: |
+        if ( isset( $$_SERVER['HTTP_X_FORWARDED_PROTO'] ) && $$_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https' ) {
+          $$_SERVER['HTTPS'] = 'on';
+        }
+        if ( isset( $$_SERVER['HTTP_HOST'] ) ) {
+          $$deliya_scheme = ( isset( $$_SERVER['HTTPS'] ) && $$_SERVER['HTTPS'] === 'on' ) ? 'https' : 'http';
+          define( 'WP_HOME', $$deliya_scheme . '://' . $$_SERVER['HTTP_HOST'] );
+          define( 'WP_SITEURL', $$deliya_scheme . '://' . $$_SERVER['HTTP_HOST'] );
+        }
+    volumes:
+      - wp_data:/var/www/html
+      - ./deliya-studio:/var/www/html/wp-content/themes/deliya-studio
+
+volumes:
+  db_data:
+  wp_data:
