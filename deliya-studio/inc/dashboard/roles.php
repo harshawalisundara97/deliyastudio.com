@@ -10,8 +10,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 function deliya_dashboard_capabilities() {
 	return array(
 		'edit_deliya_event', 'edit_deliya_events', 'edit_others_deliya_events',
+		'edit_published_deliya_events', 'edit_private_deliya_events',
 		'publish_deliya_events', 'read_private_deliya_events',
 		'edit_deliya_reservation', 'edit_deliya_reservations', 'edit_others_deliya_reservations',
+		'edit_published_deliya_reservations', 'edit_private_deliya_reservations',
 		'publish_deliya_reservations', 'read_private_deliya_reservations',
 	);
 }
