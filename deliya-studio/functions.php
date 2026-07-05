@@ -94,6 +94,7 @@ require DELIYA_DIR . '/inc/dashboard/photo-attach-meta-box.php';
 require DELIYA_DIR . '/inc/dashboard/reservation-search.php';
 require DELIYA_DIR . '/inc/dashboard/reservation-list-columns.php';
 require DELIYA_DIR . '/inc/dashboard/review-page.php';
+require DELIYA_DIR . '/inc/dashboard/cash-summary.php';
 
 /**
  * Fallback menu when no nav menu is assigned.
