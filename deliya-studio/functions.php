@@ -85,6 +85,7 @@ require DELIYA_DIR . '/inc/meta-boxes.php';
 require DELIYA_DIR . '/inc/template-tags.php';
 require DELIYA_DIR . '/inc/dashboard/post-types.php';
 require DELIYA_DIR . '/inc/dashboard/roles.php';
+require DELIYA_DIR . '/inc/dashboard/admin-menu.php';
 
 /**
  * Fallback menu when no nav menu is assigned.
