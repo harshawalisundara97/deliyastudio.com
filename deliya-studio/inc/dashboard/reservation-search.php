@@ -30,6 +30,11 @@ function deliya_reservation_unified_search( $query ) {
 			'meta_query'     => array( array( 'key' => $meta_key, 'value' => $search_term ) ),
 		) );
 		if ( $match ) {
+			$existing_post_in = $query->get( 'post__in' );
+			if ( ! empty( $existing_post_in ) ) {
+				$match = array_intersect( $match, $existing_post_in );
+				$match = $match ? array_values( $match ) : array( 0 );
+			}
 			$query->set( 's', '' );
 			$query->set( 'post__in', $match );
 			return;
