@@ -88,6 +88,7 @@ require DELIYA_DIR . '/inc/dashboard/roles.php';
 require DELIYA_DIR . '/inc/dashboard/admin-menu.php';
 require DELIYA_DIR . '/inc/dashboard/event-meta-box.php';
 require DELIYA_DIR . '/inc/dashboard/access-control.php';
+require DELIYA_DIR . '/inc/dashboard/reservation-numbering.php';
 
 /**
  * Fallback menu when no nav menu is assigned.
