@@ -85,3 +85,63 @@ function deliya_save_event_meta( $post_id ) {
 	}
 }
 add_action( 'save_post_deliya_event', 'deliya_save_event_meta' );
+
+function deliya_staff_assigned_events( $user_id ) {
+	$events = get_posts( array(
+		'post_type'      => 'deliya_event',
+		'posts_per_page' => -1,
+		'post_status'    => 'any',
+		'fields'         => 'ids',
+		'meta_query'     => array(
+			array(
+				'key'     => '_deliya_assigned_staff',
+				'value'   => '"' . (int) $user_id . '"',
+				'compare' => 'LIKE',
+			),
+		),
+	) );
+	return $events ? $events : array();
+}
+
+function deliya_add_event_staff_meta_box() {
+	add_meta_box(
+		'deliya_event_staff',
+		'Assigned Staff',
+		'deliya_render_event_staff_meta_box',
+		'deliya_event',
+		'side',
+		'default'
+	);
+}
+add_action( 'add_meta_boxes', 'deliya_add_event_staff_meta_box' );
+
+function deliya_render_event_staff_meta_box( $post ) {
+	$assigned    = (array) get_post_meta( $post->ID, '_deliya_assigned_staff', true );
+	$staff_users = get_users( array( 'role' => 'deliya_staff' ) );
+
+	if ( empty( $staff_users ) ) {
+		echo '<p>No Studio Staff accounts yet. Create one under Users with the "Studio Staff" role.</p>';
+		return;
+	}
+
+	foreach ( $staff_users as $staff ) {
+		$checked = in_array( (string) $staff->ID, array_map( 'strval', $assigned ), true ) ? 'checked' : '';
+		echo '<label style="display:block;margin-bottom:6px;">';
+		echo '<input type="checkbox" name="deliya_assigned_staff[]" value="' . esc_attr( $staff->ID ) . '" ' . esc_attr( $checked ) . '> ';
+		echo esc_html( $staff->display_name );
+		echo '</label>';
+	}
+}
+
+function deliya_save_event_staff_meta( $post_id ) {
+	if ( ! isset( $_POST['deliya_event_meta_nonce'] ) || ! wp_verify_nonce( $_POST['deliya_event_meta_nonce'], 'deliya_save_event_meta' ) ) {
+		return;
+	}
+	if ( ! current_user_can( 'edit_deliya_event', $post_id ) ) {
+		return;
+	}
+
+	$staff_ids = isset( $_POST['deliya_assigned_staff'] ) ? array_map( 'intval', (array) $_POST['deliya_assigned_staff'] ) : array();
+	update_post_meta( $post_id, '_deliya_assigned_staff', $staff_ids );
+}
+add_action( 'save_post_deliya_event', 'deliya_save_event_staff_meta' );
