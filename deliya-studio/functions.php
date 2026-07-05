@@ -83,6 +83,7 @@ require DELIYA_DIR . '/inc/customizer.php';
 require DELIYA_DIR . '/inc/booking-handler.php';
 require DELIYA_DIR . '/inc/meta-boxes.php';
 require DELIYA_DIR . '/inc/template-tags.php';
+require DELIYA_DIR . '/inc/dashboard/post-types.php';
 
 /**
  * Fallback menu when no nav menu is assigned.
