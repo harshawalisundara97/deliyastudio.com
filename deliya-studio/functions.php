@@ -90,6 +90,7 @@ require DELIYA_DIR . '/inc/dashboard/event-meta-box.php';
 require DELIYA_DIR . '/inc/dashboard/access-control.php';
 require DELIYA_DIR . '/inc/dashboard/reservation-numbering.php';
 require DELIYA_DIR . '/inc/dashboard/reservation-meta-box.php';
+require DELIYA_DIR . '/inc/dashboard/photo-attach-meta-box.php';
 
 /**
  * Fallback menu when no nav menu is assigned.
