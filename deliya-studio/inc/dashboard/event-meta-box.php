@@ -95,7 +95,7 @@ function deliya_staff_assigned_events( $user_id ) {
 		'meta_query'     => array(
 			array(
 				'key'     => '_deliya_assigned_staff',
-				'value'   => '"' . (int) $user_id . '"',
+				'value'   => ':' . (int) $user_id . ';',
 				'compare' => 'LIKE',
 			),
 		),
