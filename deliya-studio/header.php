@@ -12,6 +12,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="profile" href="https://gmpg.org/xfn/11">
+	<script>
+	( function () {
+		try {
+			var stored = localStorage.getItem( 'deliya-theme' );
+			if ( stored === 'light' || stored === 'dark' ) {
+				document.documentElement.setAttribute( 'data-theme', stored );
+			}
+		} catch ( e ) {}
+	} )();
+	</script>
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>

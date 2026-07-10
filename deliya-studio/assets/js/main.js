@@ -25,7 +25,27 @@
 		initPageTransitions();
 		initScrollProgress();
 		initMagneticButtons();
+		initThemeToggle();
 	} );
+
+	/* Light/dark theme toggle, persisted in localStorage */
+	function initThemeToggle() {
+		var btn = document.getElementById( 'theme-toggle' );
+		if ( ! btn ) return;
+		var root = document.documentElement;
+
+		var getTheme = function () {
+			return root.getAttribute( 'data-theme' ) === 'light' ? 'light' : 'dark';
+		};
+
+		btn.addEventListener( 'click', function () {
+			var next = getTheme() === 'light' ? 'dark' : 'light';
+			root.setAttribute( 'data-theme', next );
+			try {
+				localStorage.setItem( 'deliya-theme', next );
+			} catch ( e ) {}
+		} );
+	}
 
 	/* Sticky header shrink on scroll */
 	function initHeaderScroll() {
